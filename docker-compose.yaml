@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: postgres_pgvector_local
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: seu_usuario
+      POSTGRES_PASSWORD: sua_senha
+      POSTGRES_DB: seu_banco
+    ports:
+      - "127.0.0.1:5432:5432"   # SOMENTE localhost
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # scripts .sql/.sh aqui será executado na 1ª inicialização do volume
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  postgres_data:
