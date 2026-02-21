@@ -6,9 +6,9 @@ services:
     container_name: postgres_pgvector_local
     restart: unless-stopped
     environment:
-      POSTGRES_USER: seu_usuario
-      POSTGRES_PASSWORD: sua_senha
-      POSTGRES_DB: seu_banco
+      POSTGRES_USER: marcelo
+      POSTGRES_PASSWORD: senha_forte_123
+      POSTGRES_DB: meu_banco
     ports:
       - "127.0.0.1:5432:5432"   # SOMENTE localhost
     volumes:
